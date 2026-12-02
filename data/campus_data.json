@@ -1,0 +1,119 @@
+{
+  "office_contacts": {
+    "general": "Academic & Student Helpdesk Office — Room A-102, Admin Block | helpdesk@bennettix-campus.edu | Ext. 2100 (Mon–Fri, 9:00 AM – 5:30 PM)",
+    "accounts": "Accounts & Fee Section — Room A-105, Admin Block | accounts@bennettix-campus.edu | Ext. 2115",
+    "exams": "Controller of Examinations — Room B-204 | exams@bennettix-campus.edu | Ext. 2240",
+    "hostel": "Hostel & Student Affairs Office — Hostel Block H-1 Ground Floor | hostel.office@bennettix-campus.edu | Ext. 2310"
+  },
+  "notices": [
+    {
+      "id": "NOT-2026-041",
+      "type": "notice",
+      "title": "Even Semester Tuition Fee Payment Schedule (2026–27)",
+      "date": "2026-11-15",
+      "department": "Accounts & Fee Section",
+      "status": "approved",
+      "keywords": ["fee", "tuition", "payment", "last date", "deadline", "fine", "late fee", "semester fee", "portal"],
+      "content": "All undergraduate and postgraduate students must pay the Even Semester tuition fee on or before December 20, 2026 via the Campus ERP Fee Portal. A late fee of Rs. 500 per week applies from December 21 to December 31, 2026. No cash payments are accepted at the counter."
+    },
+    {
+      "id": "NOT-2026-038",
+      "type": "notice",
+      "title": "Mid-Semester Examination Schedule — Department of CSE (Draft Circular)",
+      "date": "2026-11-10",
+      "department": "Controller of Examinations",
+      "status": "approved",
+      "keywords": ["exam", "mid-sem", "mid semester", "cs301", "data structures", "date", "schedule"],
+      "content": "The CS301 Data Structures mid-semester examination is scheduled for December 12, 2026 from 10:00 AM to 12:00 PM in Lecture Hall 2."
+    },
+    {
+      "id": "NOT-2026-044",
+      "type": "notice",
+      "title": "Revised Mid-Semester Examination Dates — CSE Core Courses",
+      "date": "2026-11-25",
+      "department": "Controller of Examinations",
+      "status": "approved",
+      "keywords": ["exam", "mid-sem", "mid semester", "cs301", "data structures", "date", "schedule", "revised"],
+      "content": "Due to the Annual Tech Symposium, the CS301 Data Structures mid-semester examination is rescheduled to December 18, 2026 from 2:00 PM to 4:00 PM in Exam Hall B."
+    },
+    {
+      "id": "NOT-2026-035",
+      "type": "notice",
+      "title": "Library Extended Hours During Exam Preparation Week",
+      "date": "2026-11-08",
+      "department": "Central Library",
+      "status": "approved",
+      "keywords": ["library", "hours", "timing", "open", "night", "reading room", "id card"],
+      "content": "The Central Library reading hall will remain open from 8:00 AM to 11:30 PM on weekdays and 9:00 AM to 9:00 PM on weekends starting December 5, 2026. Valid student ID card is mandatory for entry after 7:00 PM."
+    },
+    {
+      "id": "NOT-2026-039",
+      "type": "notice",
+      "title": "Merit-Based Tuition Assistance Grant (Approved Scheme)",
+      "date": "2026-11-12",
+      "department": "Student Welfare & Scholarships",
+      "status": "approved",
+      "keywords": ["scholarship", "grant", "merit", "tuition assistance", "cgpa", "financial aid"],
+      "content": "Students with a CGPA of 8.5 or above and annual family income below Rs. 6,00,000 may apply for the Bennettix Need-Cum-Merit 25% Tuition Assistance Grant before December 22, 2026 through the Student Welfare Portal."
+    },
+    {
+      "id": "NOT-2026-042",
+      "type": "notice",
+      "title": "Standard Hostel Curfew & Gate Pass Policy",
+      "date": "2026-11-18",
+      "department": "Hostel & Student Affairs Office",
+      "status": "approved",
+      "keywords": ["hostel", "curfew", "gate pass", "in-time", "warden", "outpass"],
+      "content": "Standard hostel in-time is 10:00 PM on weekdays and 10:30 PM on weekends. Students leaving campus for weekend home visits must submit an online outpass 24 hours in advance."
+    },
+    {
+      "id": "CAL-2026-001",
+      "type": "calendar",
+      "title": "Approved Academic Calendar — Winter/Even Term 2026–27",
+      "date": "2026-10-01",
+      "department": "Academic Office",
+      "status": "approved",
+      "keywords": ["academic calendar", "winter break", "holidays", "classes start", "registration", "convocation", "semester start"],
+      "content": "Key Approved Dates: Course Registration: Dec 1–Dec 10, 2026; Mid-Semester Exams: Dec 12–Dec 22, 2026; Winter Break: Dec 24, 2026 – Jan 3, 2027; Even Semester Classes Begin: Jan 4, 2027."
+    },
+    {
+      "id": "FAQ-2026-001",
+      "type": "faq",
+      "title": "Staff-Checked FAQ: Duplicate Student ID Card Procedure",
+      "date": "2026-11-05",
+      "department": "Academic & Student Helpdesk Office",
+      "status": "approved",
+      "keywords": ["id card", "lost id", "duplicate id", "replacement", "identity card"],
+      "content": "If you lose your student ID card, submit the Duplicate ID Form at Room A-102 with a Rs. 200 receipt from the Accounts portal. New cards are issued within 3 working days."
+    },
+    {
+      "id": "FAQ-2026-002",
+      "type": "faq",
+      "title": "Staff-Checked FAQ: Bonafide Certificate Request",
+      "date": "2026-11-09",
+      "department": "Academic & Student Helpdesk Office",
+      "status": "approved",
+      "keywords": ["bonafide", "certificate", "enrollment letter", "passport", "bank"],
+      "content": "Apply for a Bonafide Certificate on the Student ERP Portal under 'Certificates'. Digital signed PDFs are issued within 2 working days at no cost."
+    }
+  ],
+  "escalations": [
+    {
+      "id": "ESC-1001",
+      "question": "Can I get a 3-day extension on tuition fee due to bank loan disbursement delay?",
+      "reason": "No approved notice covers individual fee extension requests.",
+      "status": "pending_staff",
+      "created_at": "2026-12-01 11:20",
+      "staff_note": "",
+      "resolved_answer": ""
+    }
+  ],
+  "metrics": {
+    "total_queries": 14,
+    "verified_matching_notice": 11,
+    "sent_to_user": 11,
+    "human_check": 2,
+    "blocked": 1,
+    "total_response_ms": 588
+  }
+}

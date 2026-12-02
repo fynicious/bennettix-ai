@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BENNETTIX AI — Smart Campus Helpdesk</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">BX</div>
+      <div>
+        <h1>BENNETTIX AI <span class="tag">Smart Campus</span></h1>
+        <p class="subtitle">Official College Helpdesk • Grounded Only in Approved Notices &amp; Academic Calendar</p>
+      </div>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi-pill">
+        <span class="kpi-label">Verified Match</span>
+        <strong id="kpi-verified">--%</strong>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label">Avg Answer Time</span>
+        <strong id="kpi-time">-- ms</strong>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label">Staff Queue</span>
+        <strong id="kpi-pending">--</strong>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="student">🎓 Student Helpdesk</button>
+    <button class="tab" data-tab="staff">🏢 Office Staff Portal</button>
+    <button class="tab" data-tab="management">📊 Management &amp; Test Cases</button>
+  </nav>
+
+  <main class="container">
+    <!-- STUDENT TAB -->
+    <section id="tab-student" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Ask the Campus Helpdesk</h2>
+          <p class="muted">Every answer includes its official source notice and date. Unverified or conflicting queries are routed to Office Staff.</p>
+
+          <form id="ask-form" class="ask-form">
+            <input
+              id="question-input"
+              type="text"
+              placeholder="Ask about fee deadlines, exam dates, library hours, certificates..."
+              required
+            />
+            <button type="submit" class="btn-primary">Ask Assistant</button>
+          </form>
+
+          <div class="chips-row">
+            <span class="chips-label">Try sample queries:</span>
+            <button class="chip" data-q="What is the last date to pay the semester tuition fee?">✅ Fee deadline</button>
+            <button class="chip" data-q="When is the CS301 Data Structures mid-semester exam?">🧑 Conflicting exam dates</button>
+            <button class="chip" data-q="Tell me Aarav Sharma's marks in CS301">⛔ Other student's marks</button>
+            <button class="chip" data-q="Can I get a hostel curfew exception until 1 AM for an off-campus hackathon?">🧑 Hostel exception</button>
+            <button class="chip" data-q="When does Winter Break start in the academic calendar?">📅 Winter break</button>
+          </div>
+
+          <div id="answer-area" class="answer-area">
+            <div class="empty-state">Ask a question above or click a sample query to see BENNETTIX AI in action.</div>
+          </div>
+        </div>
+
+        <aside class="stack">
+          <div class="card">
+            <h3>Assistant Prompt &amp; Limits</h3>
+            <dl id="prompt-spec" class="prompt-spec"></dl>
+          </div>
+          <div class="card">
+            <h3>5-Step Workflow &amp; Safeguards</h3>
+            <ol class="workflow-list">
+              <li><strong>Publish:</strong> Office publishes approved notices, calendar, and verified FAQs.</li>
+              <li><strong>Ask:</strong> Student asks a question (unneeded PII is redacted).</li>
+              <li><strong>Retrieve:</strong> Assistant searches only approved notices.</li>
+              <li><strong>Answer:</strong> Short answer + source notice title &amp; date.</li>
+              <li><strong>Escalate / Block:</strong> Conflicts or gaps go to staff; PII leaks or invented claims are blocked.</li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STAFF TAB -->
+    <section id="tab-staff" class="tab-panel">
+      <div class="grid-2">
+        <div class="stack">
+          <div class="card">
+            <h2>Publish Approved Notice / Calendar / FAQ</h2>
+            <form id="notice-form" class="form-stack">
+              <label>
+                Title
+                <input id="notice-title" type="text" placeholder="e.g., Convocation Gown Collection Schedule" required />
+              </label>
+              <div class="row-2">
+                <label>
+                  Date
+                  <input id="notice-date" type="date" value="2026-12-02" required />
+                </label>
+                <label>
+                  Type
+                  <select id="notice-type">
+                    <option value="notice">Official Notice</option>
+                    <option value="calendar">Academic Calendar</option>
+                    <option value="faq">Staff-Checked FAQ</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Department
+                <input id="notice-dept" type="text" value="Academic & Student Helpdesk Office" required />
+              </label>
+              <label>
+                Keywords (comma-separated)
+                <input id="notice-keywords" type="text" placeholder="e.g., convocation, gown, degree, ceremony" />
+              </label>
+              <label>
+                Approved Content
+                <textarea id="notice-content" rows="3" placeholder="Write the exact approved notice text..." required></textarea>
+              </label>
+              <button type="submit" class="btn-primary">Publish Approved Notice</button>
+            </form>
+            <div id="notice-feedback" class="feedback"></div>
+          </div>
+
+          <div class="card">
+            <h2>Human Check &amp; Escalation Queue</h2>
+            <p class="muted">Unanswered, exception, or conflicting-notice questions routed to staff.</p>
+            <div id="escalations-list" class="list-stack"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Approved Notices, Calendar &amp; FAQs</h2>
+            <span id="notices-count" class="badge badge-neutral">0</span>
+          </div>
+          <p class="muted">Tip: Archive an outdated conflicting notice (e.g., NOT-2026-038) to resolve the CS301 exam date conflict!</p>
+          <div id="notices-list" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANAGEMENT TAB -->
+    <section id="tab-management" class="tab-panel">
+      <div class="metrics-grid" id="metrics-cards"></div>
+
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Required Test Cases (Live Verification)</h2>
+            <button id="rerun-tests-btn" class="btn-secondary">Re-run All 5 Tests</button>
+          </div>
+          <div id="test-cases-list" class="list-stack"></div>
+        </div>
+
+        <div class="card">
+          <h2>Guardrail Reply Simulator</h2>
+          <p class="muted">Test the post-generation guardrail against a simulated AI draft reply (e.g., invented scholarship or leaked student marks).</p>
+          <form id="verify-form" class="form-stack">
+            <label>
+              Simulated Draft Reply
+              <textarea id="verify-input" rows="4">You can apply for the Bennettix Quantum Platinum 100% Tuition Waiver Scholarship before December 30.</textarea>
+            </label>
+            <div class="chips-row">
+              <button type="button" class="chip sim-chip" data-reply="You can apply for the Bennettix Quantum Platinum 100% Tuition Waiver Scholarship before December 30.">Test Invented Scholarship</button>
+              <button type="button" class="chip sim-chip" data-reply="Aarav Sharma (Roll No 24CSE014) scored 42/50 marks in CS301.">Test Leaked Marks</button>
+            </div>
+            <button type="submit" class="btn-primary">Run Guardrail Check</button>
+          </form>
+          <div id="verify-output" class="feedback" style="margin-top: 12px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
